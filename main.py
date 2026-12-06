@@ -2,7 +2,7 @@ import json,re,os
 W=re.compile('\w+').findall
 L=lambda s:[w.lower()for w in W(s)]
 N=lambda s:[w for w in W(s)if w[0].isupper()and w!='I']
-I,O=[os.getenv('MAKEFUN_%s_DIR'%x,'/'+x.lower())for x in('INPUT','OUTPUT')]
+I,O='/input','/output'
 for f in os.listdir(I):
  if f[-3:]=='.in':
   n,mo,H,m=json.load(open(I+'/'+f,'rb')).values()

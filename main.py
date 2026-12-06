@@ -7,7 +7,7 @@ for f in os.listdir(I):
  if f[-3:]=='.in':
   n,mo,H,m=json.load(open(I+'/'+f,'rb')).values()
   M={w for w in L(m)if len(w)>2}
-  R=[x for h in H if h[0]=='u'and any(w in M for w in L(t:=h[6:])if len(w)>2)for x in N(t)]
+  R=[x for h in H if h[0]=='u'for t in[h[6:]]if any(w in M for w in L(t)if len(w)>2)for x in N(t)]
   S="hp yay sd hug tr nap ax safe ag vent ec hype ln alone br game".split()
   r=' '.join([n+',',S[S.index(mo[0]+mo[2])+1]]+R)+'!'
   p=[h[11:]for h in H if h[0]=='c']
